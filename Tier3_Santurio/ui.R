@@ -1,0 +1,80 @@
+library(shiny)
+library(DT)
+
+# While not necessary, notice how the below numeric inputs are all in the same
+# order as the input parameters in server.R. This is for easy of checking.
+ui <- fluidPage(
+  titlePanel("Cell Therapy Model"),
+  sidebarLayout(
+    sidebarPanel(
+      numericInput("CD0", "Dose day 0", value = 0),
+      HTML('<hr />'),
+      numericInput("epsilon", "epsilon", value = 0),
+      HTML('<hr />'),
+      numericInput("gamma", "gamma", value = 0),
+      HTML('<hr />'),
+      numericInput("kappa", "kappa", value = 0),
+      HTML('<hr />'),
+      numericInput("mu", "mu", value = 0),
+      HTML('<hr />'),
+      numericInput("theta", "theta", value = 0),
+      HTML('<hr />'),
+      numericInput("zeta", "zeta", value = 0),
+      HTML('<hr />'),
+      numericInput("rho", "rho", value = 0),
+      HTML('<hr />'),
+      numericInput("B", "B", value = 0),
+      HTML('<hr />'),
+      numericInput("A", "A", value = 0),
+      HTML('<hr />'),
+      numericInput("eta", "eta", value = 0),
+      HTML('<hr />'),
+      numericInput("beta", "beta", value = 0),
+      HTML('<hr />'),
+      numericInput("g0", "g0", value = 0),
+      HTML('<hr />'),
+      numericInput("sigma", "sigma", value = 0),
+      HTML('<hr />'),
+      numericInput("delta", "delta", value = 0),
+      HTML('<hr />'),
+      numericInput("alpha", "alpha", value = 0),
+      HTML('<hr />'),
+      numericInput("dM", "dM", value = 0),
+      HTML('<hr />'),
+      numericInput("gB", "gB", value = 0),
+      HTML('<hr />'),
+      numericInput("gK", "gK", value = 0),
+      HTML('<hr />'),
+      numericInput("gC", "gC", value = 0),
+      HTML('<hr />'),
+      numericInput("rM", "rM", value = 0),
+      HTML('<hr />'),
+      numericInput("c", "c", value = 0),
+      HTML('<hr />'),
+      numericInput("K", "K", value = 0),
+      HTML('<hr />'),
+      numericInput("TumorP", "TumorP", value = 0),
+      HTML('<hr />'),
+      numericInput("TumorN", "TumorN", value = 0),
+      HTML('<hr />'),
+      numericInput("M_inactivated", "M_inactivated", value = 0),
+      HTML('<hr />'),
+      numericInput("IL6", "IL6", value = 0),
+      HTML('<hr />'),
+      # Below is 5 days.
+      numericInput("T_final", "T_final", value = 5.0),
+      # Below is time step in hours by which to output results.
+      numericInput("T_step", "T_step", value = 1.0),
+      HTML('<hr />'),
+      actionButton("execute", "Execute"),
+      HTML('<hr />'),
+      downloadButton("downloadData", "Download"),
+      HTML('<hr />')
+    ),
+    mainPanel(
+      plotOutput("plot", height = "1500px"),
+      HTML('<br /><hr /><br />'),
+      DT::dataTableOutput("view"),
+    )
+  )
+)

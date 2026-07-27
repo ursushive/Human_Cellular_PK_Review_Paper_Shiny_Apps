@@ -46,6 +46,7 @@ server <- function(input, output, session) {
 
 
       # Notice the initial conditions are set here.
+      # They must be in the same order as the equations.
       # Be sure to use equals here, not <-
       y <- c(
              y = input$y0,
